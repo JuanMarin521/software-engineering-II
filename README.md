@@ -72,7 +72,7 @@ simular timeouts, desconexiones y datos corruptos del PLC sin hardware.
 
 | Verificación | Comando | Resultado |
 |---|---|---|
-| Pruebas | `pytest` | 168 pasan, 1 omitida (`h_bd`, requiere PostgreSQL) |
+| Pruebas | `pytest` | 164 pasan, 1 omitida (`h_bd`, requiere PostgreSQL) |
 | Cobertura de líneas y ramas | `pytest --cov=gemelo --cov-branch` | 100 % |
 | Módulos críticos | `python scripts/verificar_cobertura_critica.py` | 10 módulos con el 100 % de ramas |
 | Estilo y código muerto | `ruff check .` | sin hallazgos |
@@ -89,3 +89,7 @@ ninguno modifica el comportamiento observable.
 
 Implementado y probado: HU-01 a HU-05 (núcleo de reglas). Pendiente: adaptador PostgreSQL, simuladores OPC-UA/Modbus de
 integración, capa HTTP (FastAPI) y planificador de tareas.
+
+## Pruebas funcionales (RTF4)
+
+Diseño de 92 casos de prueba de caja negra (CP-01 a CP-92) en [`tests/funcionales/`](tests/funcionales/) y documento de diseño `RTF4-Diseno-Pruebas-Funcionales.docx`. Su ejecución con Playwright depende de la capa HTTP y del tablero web, aún pendientes.
